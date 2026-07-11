@@ -1,0 +1,6 @@
+{
+  "smtp_host": "smtp.gmail.com",
+  "smtp_port": 587,
+  "to_addresses": ["xiashuzaoban648@gmail.com"],
+  "subject_template": "【{company} 新製品サマリー】{year}年{month}月号"
+}
