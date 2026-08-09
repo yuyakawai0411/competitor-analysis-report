@@ -1,6 +1,6 @@
 ---
 name: semiconductor-summary
-description: インフィニオン（Infineon）の新製品情報を自動収集し、月別サマリーをテキストファイルとして生成する。config.json で対象年月を指定するか、mode を "auto" にして当月・先月を自動収集する。副作用（ファイル書き込み）を伴うため手動実行専用。
+description: 半導体メーカー（Infineon / Texas Instruments）の新製品情報を自動収集し、月別サマリーをテキストファイルとして生成する。config.json で対象会社・対象年月を指定するか、mode を "auto" にして当月・先月を自動収集する。副作用（ファイル書き込み）を伴うため手動実行専用。
 argument-hint: "[なし - config.json で設定]"
 disable-model-invocation: true
 allowed-tools: "WebFetch WebSearch Read Write Bash"
@@ -8,10 +8,15 @@ allowed-tools: "WebFetch WebSearch Read Write Bash"
 
 # semiconductor-summary
 
-インフィニオン（Infineon）の月次新製品サマリーを自動生成するSkillです。
+半導体メーカーの月次新製品サマリーを自動生成するSkillです。
 `config.json` を読み込み、対象期間の新製品情報を2つの情報源から収集して構造化レポートを生成します。
 
-対象会社はInfineonに固定したMVPです（複数社対応は将来拡張）。
+対応会社は Infineon と Texas Instruments の2社です（それ以外の会社は将来拡張）。会社ごとの検索先は以下の通り固定されている。
+
+| `company` の指定値 | 公式サイト検索先ドメイン | 公式サイトURL（ヘッダー記載用） | 日本語検索名 | ファイル名用スラッグ |
+|---|---|---|---|---|
+| `"Infineon"` | `infineon.com` | https://www.infineon.com/ja | インフィニオン | `Infineon` |
+| `"Texas Instruments"` | `ti.com` | https://www.ti.com/ | テキサス・インスツルメンツ（TI） | `TI` |
 
 ## 設定ファイルの場所
 
@@ -27,14 +32,15 @@ allowed-tools: "WebFetch WebSearch Read Write Bash"
 
 | フィールド | 説明 | 例 |
 |-----------|------|----|
-| `company` | 対象会社名 | `"Infineon"` |
+| `company` | 対象会社名（`"Infineon"` または `"Texas Instruments"`） | `"Texas Instruments"` |
 | `mode` | 実行モード（省略可、省略時は `"manual"` 扱い） | `"manual"` または `"auto"` |
 | `year` | 対象年（整数、`mode: "manual"` の場合必須） | `2026` |
 | `month` | 対象月（整数、`mode: "manual"` の場合必須） | `4` |
 
 - ファイルが存在しない場合：「設定ファイルが見つかりません: .claude/skills/semiconductor-summary/config/config.json」と表示して**中断**する。
 - JSON形式が不正な場合：「config.json の形式が正しくありません。company・mode（省略可）・year・month の項目を確認してください。」と表示して**中断**する。
-- `company` が `"Infineon"` と完全一致しない場合：「このSkillはInfineon専用です。company には \"Infineon\" を指定してください（指定値: {company}）。」と表示して**中断**する（MVPは複数社対応前のため）。
+- `company` が `"Infineon"` または `"Texas Instruments"` のいずれとも完全一致しない場合：「このSkillは Infineon / Texas Instruments 専用です。company には \"Infineon\" または \"Texas Instruments\" を指定してください（指定値: {company}）。」と表示して**中断**する（現時点でこの2社のみ対応のため）。
+- 以降の Step 3〜6 では、上記の会社別対応表（公式サイト検索先ドメイン・公式サイトURL・日本語検索名・ファイル名用スラッグ）から `company` に対応する行を参照する。
 - `mode` が指定されている場合、値は `"manual"` または `"auto"` のいずれかでなければならない。それ以外の値の場合：「mode には \"manual\" または \"auto\" を指定してください（指定値: {mode}）。」と表示して**中断**する。
 - `mode` が `"auto"` の場合、`year`・`month` は無視してよい（存在しなくてもエラーにしない）。
 - `mode` が `"manual"`、または `mode` が省略されている場合（従来どおりの挙動）：
@@ -66,13 +72,13 @@ Step 1 で取得した year・month から対象期間を1件算出する。
 
 以降の Step 3〜7 では、まず当月分を先に処理し、続けて先月分を処理する（output/summaries/error.log への追記は共通で、実行を通じて追記し続ける）。
 
-### Step 3: インフィニオン公式HPからの情報収集
+### Step 3: 対象会社の公式HPからの情報収集
 
-対象期間ごとに、`WebSearch` と `WebFetch` を使って以下の手順で情報を収集する。
+対象期間ごとに、`WebSearch` と `WebFetch` を使って以下の手順で情報を収集する。クエリ中の `{domain}` は会社別対応表の「公式サイト検索先ドメイン」、`{jp_name}` は「日本語検索名」を用いる。
 
 1. `WebSearch` で以下のクエリを実行する:
-   - `site:infineon.com "{company}" new product {year}-{month:02d}`
-   - `Infineon 新製品 {year}年{month}月`
+   - `site:{domain} "{company}" new product {year}-{month:02d}`
+   - `{company} 新製品 {year}年{month}月`（日本語記事も拾うため `{jp_name}` でも同様に検索する）
 2. 検索結果から、**発表日・掲載日**が対象期間（月初〜月末）内のページを特定する（製品のリリース予定日ではなく、情報が公開された日で判定する）。
    - 「新製品かどうか」の判定は**スペック情報の有無**で行う。半導体製品は価格が公表されないことが一般的なため、**価格情報の有無は新製品判定の基準にしない**（価格は取得できたフィールドとして記載するのみで、無ければStep 5の通り「情報なし」とする）。
 3. 各URLに対して `WebFetch` でページ内容を取得し、以下の情報を抽出する:
@@ -86,11 +92,11 @@ Step 1 で取得した year・month から対象期間を1件算出する。
 
 ### Step 4: EE Timesからの情報収集
 
-同じ対象期間について、`WebSearch` と `WebFetch` を使って以下の手順で情報を収集する。
+同じ対象期間について、`WebSearch` と `WebFetch` を使って以下の手順で情報を収集する。クエリ中の `{jp_name}` は会社別対応表の「日本語検索名」を用いる。
 
 1. `WebSearch` で以下のクエリを実行する:
-   - `site:eetimes.itmedia.co.jp Infineon {year}年{month}月`
-   - `site:eetimes.itmedia.co.jp インフィニオン {year}-{month:02d}`
+   - `site:eetimes.itmedia.co.jp {company} {year}年{month}月`
+   - `site:eetimes.itmedia.co.jp {jp_name} {year}-{month:02d}`
 2. 検索結果から、**記事の公開日**が対象期間内の記事URLを特定する。
 3. 各URLに対して `WebFetch` でページ内容を取得し、Step 3 で取得済みの製品情報を補完する。新たな製品が見つかった場合はエントリを追加する。
 4. アクセスに失敗した場合は `output/summaries/error.log` に追記してスキップする。
@@ -123,21 +129,21 @@ Step 1 で取得した year・month から対象期間を1件算出する。
 
 ### Step 6: ファイル保存
 
-対象期間（月）ごとに、以下のフォーマットでサマリーファイルを `Write` ツールで保存する。既存ファイルがある場合は**上書き**する（同月の再実行は最新の収集結果に置き換える想定）。`mode: "auto"` の場合は当月分・先月分でそれぞれ別ファイルを生成する。
+対象期間（月）ごとに、以下のフォーマットでサマリーファイルを `Write` ツールで保存する。既存ファイルがある場合は**上書き**する（同月・同社の再実行は最新の収集結果に置き換える想定）。`mode: "auto"` の場合は当月分・先月分でそれぞれ別ファイルを生成する。ファイルパス・ヘッダー中の `{slug}` は会社別対応表の「ファイル名用スラッグ」、`{official_url}` は「公式サイトURL（ヘッダー記載用）」を用いる。
 
 **ファイルパス:**
 ```
-output/summaries/{YYYY}-{MM}_{company}.txt
+output/summaries/{YYYY}-{MM}_{slug}.txt
 ```
 
-例: `output/summaries/2026-04_Infineon.txt`
+例: `output/summaries/2026-04_Infineon.txt`、`output/summaries/2026-07_TI.txt`
 
 **ファイルヘッダー（サマリーファイルの先頭に追記）:**
 ```
 # {company} 新製品サマリー
 # 対象期間: {月初} 〜 {月末}
 # 生成日時: {今日の日付}
-# 情報源: インフィニオン公式HP (https://www.infineon.com/ja) / EE Times (https://eetimes.itmedia.co.jp/)
+# 情報源: {company}公式HP ({official_url}) / EE Times (https://eetimes.itmedia.co.jp/)
 # エントリ数: {件数}
 ==============================
 ```
@@ -149,7 +155,7 @@ output/summaries/{YYYY}-{MM}_{company}.txt
 対象期間ごとに、`Bash` ツールで以下のコマンドを実行し、Step 6 で保存したファイルを検証する。
 
 ```bash
-python .claude/skills/semiconductor-summary/scripts/validate.py output/summaries/{YYYY}-{MM}_{company}.txt
+python .claude/skills/semiconductor-summary/scripts/validate.py output/summaries/{YYYY}-{MM}_{slug}.txt
 ```
 
 チェック内容（`validate.py` 内部で判定）:
@@ -176,7 +182,7 @@ python .claude/skills/semiconductor-summary/scripts/validate.py output/summaries
 処理完了後、対象期間ごとに以下を表示する（`mode: "auto"` の場合は当月分・先月分の2回分を表示する）:
 
 ```
-完了: output/summaries/{YYYY-MM}_{company}.txt を生成しました。
+完了: output/summaries/{YYYY-MM}_{slug}.txt を生成しました。
 エントリ数: {件数}
 品質チェック: {パス数}/{チェック数} 項目クリア
 ```
