@@ -1,0 +1,4 @@
+[2026-07-11 00:00] ERROR: https://www.infineon.com/about/press/press-releases へのアクセスに失敗しました。(WebFetchでプレスリリース一覧の動的コンテンツを取得できず、ナビゲーション構造のみ返却された)
+[2026-07-11 00:00] ERROR: https://www.infineon.com/press-release/2026/infatv202604-078 へのアクセスに失敗しました。(WebFetchで本文コンテンツを取得できず、ナビゲーション構造のみ返却された)
+[2026-07-11 00:05] ERROR: https://www.infineon.com/technology-news/2026/infatv202603-059 へのアクセスに失敗しました。(WebFetchで本文コンテンツを取得できず、ナビゲーション構造のみ返却された)
+[2026-07-11 00:10] ERROR: https://www.infineon.com/technology-news/2026/infpss202606-098 へのアクセスに失敗しました。(WebFetchで本文コンテンツを取得できず、ナビゲーション構造のみ返却された)
