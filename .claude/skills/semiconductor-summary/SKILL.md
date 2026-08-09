@@ -1,6 +1,6 @@
 ---
 name: semiconductor-summary
-description: インフィニオン（Infineon）の新製品情報を自動収集し、月別サマリーをテキストファイルとして生成する。config.json で対象年月を指定して実行する。副作用（ファイル書き込み）を伴うため手動実行専用。
+description: インフィニオン（Infineon）の新製品情報を自動収集し、月別サマリーをテキストファイルとして生成する。config.json で対象年月を指定するか、mode を "auto" にして当月・先月を自動収集する。副作用（ファイル書き込み）を伴うため手動実行専用。
 argument-hint: "[なし - config.json で設定]"
 disable-model-invocation: true
 allowed-tools: "WebFetch WebSearch Read Write Bash"
@@ -23,22 +23,30 @@ allowed-tools: "WebFetch WebSearch Read Write Bash"
 
 ### Step 1: 設定ファイルの読み込み・検証
 
-`Read` ツールで `.claude/skills/semiconductor-summary/config/config.json` を読み込み、以下の3項目を取得する。
+`Read` ツールで `.claude/skills/semiconductor-summary/config/config.json` を読み込み、以下の項目を取得する。
 
 | フィールド | 説明 | 例 |
 |-----------|------|----|
 | `company` | 対象会社名 | `"Infineon"` |
-| `year` | 対象年（整数） | `2026` |
-| `month` | 対象月（整数） | `4` |
+| `mode` | 実行モード（省略可、省略時は `"manual"` 扱い） | `"manual"` または `"auto"` |
+| `year` | 対象年（整数、`mode: "manual"` の場合必須） | `2026` |
+| `month` | 対象月（整数、`mode: "manual"` の場合必須） | `4` |
 
 - ファイルが存在しない場合：「設定ファイルが見つかりません: .claude/skills/semiconductor-summary/config/config.json」と表示して**中断**する。
-- JSON形式が不正な場合：「config.json の形式が正しくありません。company・year・month の3項目が必要です。」と表示して**中断**する。
-- year・month が数値でない、または month が 1〜12 の範囲外の場合：「year・month に正しい値を設定してください。」と表示して**中断**する。
+- JSON形式が不正な場合：「config.json の形式が正しくありません。company・mode（省略可）・year・month の項目を確認してください。」と表示して**中断**する。
 - `company` が `"Infineon"` と完全一致しない場合：「このSkillはInfineon専用です。company には \"Infineon\" を指定してください（指定値: {company}）。」と表示して**中断**する（MVPは複数社対応前のため）。
+- `mode` が指定されている場合、値は `"manual"` または `"auto"` のいずれかでなければならない。それ以外の値の場合：「mode には \"manual\" または \"auto\" を指定してください（指定値: {mode}）。」と表示して**中断**する。
+- `mode` が `"auto"` の場合、`year`・`month` は無視してよい（存在しなくてもエラーにしない）。
+- `mode` が `"manual"`、または `mode` が省略されている場合（従来どおりの挙動）：
+  - year・month が数値でない、または month が 1〜12 の範囲外の場合：「year・month に正しい値を設定してください。」と表示して**中断**する。
 
 ### Step 2: 対象期間の算出
 
-Step 1 で取得した year・month から対象期間を算出する。
+`mode` に応じて、対象期間のリストを算出する。以降の Step 3〜7 は、このリストの**各期間ごとに1回ずつ**（＝出力ファイルも期間ごとに1つずつ）実行する。
+
+**`mode: "manual"`（または省略）の場合:**
+
+Step 1 で取得した year・month から対象期間を1件算出する。
 
 - 月初: `YYYY-MM-01`
 - 月末: その月の最終日（例: 2月は28日または29日）
@@ -47,9 +55,20 @@ Step 1 で取得した year・month から対象期間を算出する。
 
 未来の年月が指定されていても特別なチェックは行わない（該当情報が無ければ「新製品なし」として処理される）。
 
+**`mode: "auto"` の場合:**
+
+今日の日付（システムの現在日付。`date` コマンド等で取得）を基準に、**当月**と**先月**の2期間を算出する。
+
+- 当月: 今日が属する年月の月初〜月末
+- 先月: 当月の1ヶ月前の年月の月初〜月末（1月の場合は前年12月になる年跨ぎに注意する）
+
+例: 今日が 2026-08-09 の場合 → 対象期間: `2026-08-01`〜`2026-08-31`（当月）、`2026-07-01`〜`2026-07-31`（先月）の2件。
+
+以降の Step 3〜7 では、まず当月分を先に処理し、続けて先月分を処理する（output/summaries/error.log への追記は共通で、実行を通じて追記し続ける）。
+
 ### Step 3: インフィニオン公式HPからの情報収集
 
-`WebSearch` と `WebFetch` を使って以下の手順で情報を収集する。
+対象期間ごとに、`WebSearch` と `WebFetch` を使って以下の手順で情報を収集する。
 
 1. `WebSearch` で以下のクエリを実行する:
    - `site:infineon.com "{company}" new product {year}-{month:02d}`
@@ -67,7 +86,7 @@ Step 1 で取得した year・month から対象期間を算出する。
 
 ### Step 4: EE Timesからの情報収集
 
-`WebSearch` と `WebFetch` を使って以下の手順で情報を収集する。
+同じ対象期間について、`WebSearch` と `WebFetch` を使って以下の手順で情報を収集する。
 
 1. `WebSearch` で以下のクエリを実行する:
    - `site:eetimes.itmedia.co.jp Infineon {year}年{month}月`
@@ -78,7 +97,7 @@ Step 1 で取得した year・month から対象期間を算出する。
 
 ### Step 5: サマリーの生成
 
-Step 3・4 で収集した情報をもとに、以下のフォーマットで各製品エントリを生成する。
+対象期間ごとに、Step 3・4 で収集した情報をもとに、以下のフォーマットで各製品エントリを生成する。
 
 **情報が取得できなかったフィールドは「情報なし」と記載すること。**
 
@@ -104,7 +123,7 @@ Step 3・4 で収集した情報をもとに、以下のフォーマットで各
 
 ### Step 6: ファイル保存
 
-以下のフォーマットでサマリーファイルを `Write` ツールで保存する。既存ファイルがある場合は**上書き**する（同月の再実行は最新の収集結果に置き換える想定）。
+対象期間（月）ごとに、以下のフォーマットでサマリーファイルを `Write` ツールで保存する。既存ファイルがある場合は**上書き**する（同月の再実行は最新の収集結果に置き換える想定）。`mode: "auto"` の場合は当月分・先月分でそれぞれ別ファイルを生成する。
 
 **ファイルパス:**
 ```
@@ -127,7 +146,7 @@ output/summaries/{YYYY}-{MM}_{company}.txt
 
 ### Step 7: 自動品質チェック
 
-`Bash` ツールで以下のコマンドを実行し、Step 6 で保存したファイルを検証する。
+対象期間ごとに、`Bash` ツールで以下のコマンドを実行し、Step 6 で保存したファイルを検証する。
 
 ```bash
 python .claude/skills/semiconductor-summary/scripts/validate.py output/summaries/{YYYY}-{MM}_{company}.txt
@@ -154,7 +173,7 @@ python .claude/skills/semiconductor-summary/scripts/validate.py output/summaries
 
 ## 完了時の出力
 
-処理完了後、以下を表示する:
+処理完了後、対象期間ごとに以下を表示する（`mode: "auto"` の場合は当月分・先月分の2回分を表示する）:
 
 ```
 完了: output/summaries/{YYYY-MM}_{company}.txt を生成しました。

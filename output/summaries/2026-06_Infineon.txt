@@ -1,46 +1,72 @@
 # Infineon 新製品サマリー
 # 対象期間: 2026-06-01 〜 2026-06-30
-# 生成日時: 2026-07-25
+# 生成日時: 2026-08-09
 # 情報源: インフィニオン公式HP (https://www.infineon.com/ja) / EE Times (https://eetimes.itmedia.co.jp/)
-# エントリ数: 4
+# エントリ数: 6
 ==============================
-製品名: CoolSiC™ Bidirectional Switch (BDS) 750V G2
-------------------------------
-スペック概要  : 業界初とうたう750V SiC双方向スイッチ。CoolSiC G2ベースの垂直集積デュアルダイ構造・コモンドレイン構成をTop-Side Cooled Q-DPAKパッケージに集積。低RDS(on)×Qfr、低RDS(on)×QOSS、低Qgでスイッチング/導通損失を低減。VGS(th),typ=4.5V(25℃)、ゲートバイアス許容範囲-11V〜25V(過渡)、ブレークダウン耐圧840V。サンプル出荷開始。
-価格          : 情報なし
-リリース      : サンプル出荷開始（量産時期は情報なし、2026年6月2日発表）
-対象マーケット: 自動車（車載充電器OBC・EV充電・eFuse・プリチャージ回路）、産業（AIデータセンター向けHVDC電源、住宅用太陽光・蓄電、HVAC、eVTOLモータードライブ、電源分配保護、自律/ヒューマノイドロボット向け急速充電インフラ）
-競合との差分  : LLMの知識に基づく推論であり、リアルタイムの他社データではない参考情報。SiC双方向スイッチはWolfspeedやonsemi、STMicroelectronicsも開発を進めているが、多くはディスクリート2石構成が主流。単一パッケージでの共通ドレイン統合はBOM削減・実装面積縮小の点でInfineonが先行している可能性がある。
-情報源URL     : https://www.infineon.com/technology-news/2026/infpss202606-098 ／ https://www.powerelectronicsnews.com/infineon-introduces-750v-coolsic-g2-bidirectional-switch/
-取得日        : 2026-07-25
 ==============================
-製品名: EiceDRIVER™ 1EDI3040AS / 1EDI3041AS
+製品名: OPTIGA(TM) Trusted Platform Module (TPM) SLB 9672 と NVIDIA Jetson Thor の統合ソリューション
 ------------------------------
-スペック概要  : BEVトラクションインバータ向け強化絶縁ゲートドライバIC。20A吐き出し/吸い込み能力、1200Vクラス強化絶縁。600V/750V/1200VのIGBT・SiC MOSFETを直接駆動可能。Coreless Transformer(CT)技術による強化ガルバニック絶縁を採用。マルチレベルスルーレート制御によりWLTP等の走行サイクルでインバータ損失を最大35%低減。1EDI3040ASはクローズドループ・フライバックコントローラ（±2%レギュレーション）を内蔵し二次側電源(VCC2)をオンザフライ調整可能。DESAT保護（デジタルフィルタ付き）、パワーデバイス状態モニタリング、SPI設定/診断、6ch・11bit ADCを搭載。ISO26262 ASIL D対応。
+スペック概要  : ハードウェアベースのセキュリティソリューション。暗号鍵を物理的に隔離された領域に安全に格納し、チップレベルでシステム整合性を検証。FIPSおよびCommon Criteria認証取得済み。measured bootとリモートアテステーションに対応し、ポスト量子（耐量子）ファームウェア更新メカニズムで保護された業界初のTPMとされる。
 価格          : 情報なし
-リリース      : 2026年6月3日発表（量産・提供時期の詳細情報なし）
-対象マーケット: 自動車（BEVトラクションインバータ）
-競合との差分  : LLMの知識に基づく推論であり、リアルタイムの他社データではない参考情報。絶縁ゲートドライバ市場ではTIのUCC5870-Q1やonsemi NCV51705、STのSTGAP2Sシリーズなどが競合。Coreless Transformer絶縁技術と、走行サイクル損失35%低減をうたうマルチレベルスルーレート制御、フライバックコントローラ統合による二次側電源生成の簡素化が差別化点と考えられる。
-情報源URL     : https://www.infineon.com/market-news/2026/infatv202606-106
-取得日        : 2026-07-25
+リリース      : リファレンス設計が利用可能（発表時点）。ML-KEM/ML-DSAアルゴリズム搭載の次世代モデルは時期未定。
+対象マーケット: NVIDIA Jetson Thor搭載のロボット・自律システム（Physical AI）。産業、ヘルスケア、ロジスティクス分野での展開を想定。
+競合との差分  : （以下はLLMの知識に基づく参考情報であり、リアルタイムの他社データではありません）STMicroelectronics（ST33シリーズ）やMicrochip（CEC1712等）もTPM/セキュアエレメント製品を展開しているが、Infineonは自動車・産業向けセキュリティで長年の実績を持ち、本製品はポスト量子耐性ファームウェア更新を業界で初めて搭載した点が差別化要素とされる。NVIDIA Jetson Thorという具体的なロボティクス向けAIプラットフォームとの統合認証を先行して取得した点も特徴。
+情報源URL     : https://www.infineon.com/press-release/2026/infxx202606-104 / https://www.prnewswire.com/in/news-releases/infineon-advances-physical-ai-security-against-quantum-era-threats-with-certified-tpm-solution-for-nvidia-jetson-thor-302789314.html
+取得日        : 2026-08-09
 ==============================
-製品名: OPTIGA™ TPM SLB 9672（NVIDIA Jetson Thor向け統合）
-------------------------------
-スペック概要  : ポスト量子セキュアファームウェア更新機構を備えた業界初のTPM。FIPS・Common Criteria認証取得済みで、アプリケーションプロセッサから物理的に分離されたセキュリティチップとしてmeasured boot・リモートアテステーション・暗号化通信・ソフトウェア更新保護を提供。次世代版ではNIST標準のML-KEM・ML-DSA（ポスト量子暗号）への対応を計画。リファレンスデザイン提供済み。
-価格          : 情報なし
-リリース      : 2026年6月3日発表（提供時期の明記なし）
-対象マーケット: Physical AI／ロボティクス・自律システム（NVIDIA Jetson Thorプラットフォーム向け）
-競合との差分  : LLMの知識に基づく推論であり、リアルタイムの他社データではない参考情報。車載・ロボティクス向けセキュリティチップではSTMicroelectronicsやNuvoton、Microchipもセキュアエレメント/TPMを展開しているが、ポスト量子暗号対応をうたう製品はまだ少なく、Infineonのこの分野での先行性がうかがえる。
-情報源URL     : https://www.infineon.com/press-release/2026/infxx202606-104 ／ https://www.prnewswire.com/news-releases/infineon-advances-physical-ai-security-against-quantum-era-threats-with-certified-tpm-solution-for-nvidia-jetson-thor-302789310.html
-取得日        : 2026-07-25
 ==============================
-製品名: CoolSiC™ JFET 1200V（TO-247-4パッケージ、ノーマリオフ対応）
+製品名: 24 kW SiCベース バッテリーバックアップユニット（BBU）DC-DCリファレンスデザイン
 ------------------------------
-スペック概要  : 耐圧1200V、オン抵抗最小5.0mΩ、TO-247-4パッケージのノーマリオフ対応SiC JFET。既存のSi MOSFETと単一パッケージに集約しゲート接続を簡素化する設計。既存のQ-DPAKパッケージ版は750V（最小1.6mΩ）・1200V（最小2.3mΩ）をラインアップ。
+スペック概要  : AIデータセンター向け高電圧（HV）DCバスアーキテクチャ用。バッテリースタックから800V DCバスへ直接変換する業界初の構成で、650Vおよび1200VのSiC技術を採用。電力密度450 W/in³、変換効率99%超を、既存の低電圧（LV）BBU実装と同等の筐体サイズで実現。
 価格          : 情報なし
-リリース      : 2026年6月から量産開始予定
-対象マーケット: AIデータセンター向け電源システム
-競合との差分  : LLMの知識に基づく推論であり、リアルタイムの他社データではない参考情報。ノーマリオフ型SiC JFETはUnitedSiC（現Qorvo）が先行していた技術領域だが、既存Si MOSFETとのパッケージ互換性を強調し、AIデータセンター向け低オン抵抗・高耐圧を両立させている点が差別化要素と考えられる。WolfspeedやROHMの高耐圧SiC MOSFET品とも競合する。
-情報源URL     : https://eetimes.itmedia.co.jp/ee/articles/2606/16/news037.html ／ https://www.infineon.com/content/ifx/ja/market-news/2026/infgip202606-095.html
-取得日        : 2026-07-25
+リリース      : 2026年6月9〜11日開催のPCIM Europe（ドイツ・ニュルンベルク）にて発表・展示。
+対象マーケット: AIサーバー向けデータセンターの電源インフラ（バッテリーバックアップユニット）。
+競合との差分  : （以下はLLMの知識に基づく参考情報であり、リアルタイムの他社データではありません）Wolfspeedやonsemiも データセンター向けSiCソリューションを展開しているが、Infineonは650V/1200Vの2電圧帯SiCを組み合わせて800V DCバスへ直接変換する点、および低電圧BBUと同等サイズを維持しつつ高電力密度を達成した点で先行しているとされる。
+情報源URL     : https://www.infineon.com/market-news/2026/infpss202606-093 / https://www.semiconductor-today.com/news_items/2026/jun/infineon2-290626.shtml
+取得日        : 2026-08-09
+==============================
+==============================
+製品名: 750V CoolSiC(TM) バイディレクショナルスイッチ（BDS）G2（Q-DPAKトップサイド冷却パッケージ）
+------------------------------
+スペック概要  : 750V CoolSiC G2技術をベースとした業界初の双方向スイッチ。2つのSiC MOSFETダイを垂直統合したコモンドレイン構成で1パッケージに集積し、双方向の遮断・導通を実現。RDS(on)は14mΩ〜66mΩのラインアップ。840V耐圧、VGS(th),typ 4.5V（25℃）、ゲートバイアス許容範囲-11V〜25V。
+価格          : 情報なし
+リリース      : 2026年6月2日発表（PCIM Europe 2026にて展示）。
+対象マーケット: 車載用途（オンボードチャージャー、EV充電システム、eFuse、プリチャージ回路）。
+競合との差分  : （以下はLLMの知識に基づく参考情報であり、リアルタイムの他社データではありません）双方向スイッチ機能は従来、複数の単方向SiC/GaNデバイスを組み合わせて実現するのが一般的だったが、Infineonは1パッケージへの垂直統合により部品点数・実装面積を削減している点で、Navitas等のGaN系双方向ソリューションや他社の個別SiC MOSFET構成と差別化される。
+情報源URL     : https://www.infineon.com/technology-news/2026/infpss202606-098 / https://www.powerelectronicsnews.com/infineon-introduces-750v-coolsic-g2-bidirectional-switch/
+取得日        : 2026-08-09
+==============================
+==============================
+製品名: 750V CoolSiC(TM) G2 ハーフブリッジ H-DPAK（トップサイド冷却パッケージ）
+------------------------------
+スペック概要  : 750V CoolSiC G2技術によるユニディレクショナルなハーフブリッジ電力段を1パッケージに集積。分割リードフレーム構造と最適化されたドレインパッドにより放熱性とクリアランスを確保。既存のQ-DPAK/TOLTパッケージと同じ2.3mm高さを維持し、トップサイド冷却により液冷対応が容易。低ゲート電荷、高dv/dt耐性、広いゲートバイアス許容範囲を持つ。
+価格          : 情報なし
+リリース      : 2026年6月2日発表。サンプル出荷済み。
+対象マーケット: 車載・産業用電源変換（オンボードチャージャー、DC-DCコンバーター、EV補機、HVDC AIサーバー電源、バッテリーバックアップユニット）。
+競合との差分  : （以下はLLMの知識に基づく参考情報であり、リアルタイムの他社データではありません）onsemiやWolfspeedも同種のトップサイド冷却SiCパッケージを展開しているが、Infineonは既存パッケージファミリーとの互換性（同一高さ）を維持しつつハーフブリッジを集積する点で、基板再設計を不要にする実装面の優位性を訴求している。
+情報源URL     : https://www.infineon.com/technology-news/2026/infpss202606-099 / https://chargedevs.com/newswire/infineons-new-h-dpak-puts-a-750-v-coolsic-half-bridge-in-a-top-side-cooled-package-for-ev-obcs-and-dc-dc-converters/
+取得日        : 2026-08-09
+==============================
+==============================
+製品名: AWSを活用したクラウドベース仮想MCU評価プラットフォーム
+------------------------------
+スペック概要  : AWSの「Virtual Engineering Workbench」（オープンソース基盤）を活用した車載MCUのクラウド仮想評価環境。物理ハードウェアへの依存をなくし、評価サイクルを数週間から数分に短縮。ブラウザベースUIでローカルツールのインストール不要、隔離されたクラウド環境で複数ユーザーが同時利用可能。次世代RISC-Vアーキテクチャに対応済み。
+価格          : 情報なし
+リリース      : 2026年第3四半期（Q3 2026）に一部顧客向けに提供開始予定。順次拡大。
+対象マーケット: 自動車向けマイコン（MCU）の評価・開発を行う顧客企業。
+競合との差分  : （以下はLLMの知識に基づく参考情報であり、リアルタイムの他社データではありません）NXPやRenesas、STMicroelectronicsも評価ボードやSDKを提供しているが、多くは物理ハードウェア配布が中心。Infineonはクラウドネイティブな仮想評価環境をAWSと共同で提供する点で先行しており、評価コストとリードタイムの削減を強く訴求している。
+情報源URL     : https://www.infineon.com/technology-news/2026/infatv202606-112 / https://www.eejournal.com/industry_news/infineon-launches-cloud-based-virtual-platform-powered-by-aws-to-accelerate-automotive-microcontroller-evaluation/
+取得日        : 2026-08-09
+==============================
+==============================
+製品名: CoolSiC(TM) JFET（TO-247-4 / Q-DPAKパッケージ）
+------------------------------
+スペック概要  : ノーマリオフ対応のSiC接合型電界効果トランジスタ（JFET）。TO-247-4パッケージは耐圧1200V、オン抵抗最小5.0mΩ。Q-DPAKパッケージ版は750V/1200V対応。既存のSiC MOSFETとの併用やゲート駆動回路の複合構成により、プログラム性と診断効率を高める用途を想定。
+価格          : 情報なし
+リリース      : 2026年6月より量産開始予定。
+対象マーケット: AIデータセンター向け電源システム。
+競合との差分  : （以下はLLMの知識に基づく参考情報であり、リアルタイムの他社データではありません）Wolfspeed、ROHM、onsemi等の競合は主にSiC MOSFETを主力製品としているのに対し、InfineonはノーマリオフJFET構成を投入することで、ゲート駆動の簡素化や短絡耐性など異なるアプローチでのAIデータセンター向け電源差別化を図っていると考えられる。
+情報源URL     : https://eetimes.itmedia.co.jp/ee/articles/2606/16/news037.html
+取得日        : 2026-08-09
 ==============================
