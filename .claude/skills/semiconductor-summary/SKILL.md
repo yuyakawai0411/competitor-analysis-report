@@ -1,6 +1,8 @@
 ---
 name: semiconductor-summary
+
 description: 半導体メーカー（Infineon / Texas Instruments / STMicroelectronics）の新製品・工場動向・他社提携情報を自動収集し、月別サマリーをテキストファイルとして生成する。config.json で対象会社（複数指定可）・対象年月を指定するか、mode を "auto" にして当月・先月を自動収集する。副作用（ファイル書き込み）を伴うため手動実行専用。
+
 argument-hint: "[なし - config.json で設定]"
 disable-model-invocation: true
 allowed-tools: "WebFetch WebSearch Read Write Bash"
@@ -8,15 +10,19 @@ allowed-tools: "WebFetch WebSearch Read Write Bash"
 
 # semiconductor-summary
 
+
 半導体メーカーの月次動向サマリーを自動生成するSkillです。
 `config.json` を読み込み、対象期間の**新製品情報**・**工場動向**（新設・増設・稼働開始等）・**他社との提携・協業**（MoU・共同開発・資本業務提携等）を、対象会社の公式HPと複数の業界メディアから収集して構造化レポートを生成します。
 
 対応会社は Infineon・Texas Instruments・STMicroelectronics の3社です（それ以外の会社は将来拡張）。`company` には1社のみ（文字列）または複数社（配列）を指定でき、複数社指定時は各社を同時に（同じ対象期間で）処理する。会社ごとの検索先は以下の通り固定されている。
 
+
+
 | `company` の指定値 | 公式サイト検索先ドメイン | 公式サイトURL（ヘッダー記載用） | 日本語検索名 | ファイル名用スラッグ |
 |---|---|---|---|---|
 | `"Infineon"` | `infineon.com` | https://www.infineon.com/ja | インフィニオン | `Infineon` |
 | `"Texas Instruments"` | `ti.com` | https://www.ti.com/ | テキサス・インスツルメンツ（TI） | `TI` |
+
 | `"STMicroelectronics"` | `st.com` | https://www.st.com/ja/ | STマイクロエレクトロニクス（ST） | `STMicro` |
 
 ## 情報源一覧
@@ -32,6 +38,7 @@ allowed-tools: "WebFetch WebSearch Read Write Bash"
 | TrendForce | `trendforce.com` | https://www.trendforce.com/ | 英語 |
 | SemiAnalysis | `semianalysis.com` | https://www.semianalysis.com/ | 英語 |
 
+
 ## 設定ファイルの場所
 
 ```
@@ -46,17 +53,21 @@ allowed-tools: "WebFetch WebSearch Read Write Bash"
 
 | フィールド | 説明 | 例 |
 |-----------|------|----|
+
 | `company` | 対象会社名。文字列（1社）または文字列の配列（複数社同時処理）（`"Infineon"` / `"Texas Instruments"` / `"STMicroelectronics"` のいずれかまたはその組み合わせ） | `["Infineon", "Texas Instruments", "STMicroelectronics"]` |
+
 | `mode` | 実行モード（省略可、省略時は `"manual"` 扱い） | `"manual"` または `"auto"` |
 | `year` | 対象年（整数、`mode: "manual"` の場合必須） | `2026` |
 | `month` | 対象月（整数、`mode: "manual"` の場合必須） | `4` |
 
 - ファイルが存在しない場合：「設定ファイルが見つかりません: .claude/skills/semiconductor-summary/config/config.json」と表示して**中断**する。
 - JSON形式が不正な場合：「config.json の形式が正しくありません。company・mode（省略可）・year・month の項目を確認してください。」と表示して**中断**する。
+
 - `company` が文字列の場合は1要素の配列として扱い、以降は常に配列として処理する（重複除去する。同じ会社が2回指定されても1回分として扱う）。
 - 配列内のいずれかの値が `"Infineon"`・`"Texas Instruments"`・`"STMicroelectronics"` のどれとも完全一致しない場合：「このSkillは Infineon / Texas Instruments / STMicroelectronics 専用です。company には対応会社名のみ指定してください（指定値に含まれる非対応の会社: {不正な値のリスト}）。」と表示して**中断**する（現時点でこの3社のみ対応のため）。
 - 配列が空の場合：「company に対象会社を1社以上指定してください。」と表示して**中断**する。
 - 以降の Step 3〜7 は、`company` 配列内の**各会社ごとに1回ずつ**実行する（詳細はStep 2参照）。上記の会社別対応表（公式サイト検索先ドメイン・公式サイトURL・日本語検索名・ファイル名用スラッグ）から、処理中の会社に対応する行を参照する。
+
 - `mode` が指定されている場合、値は `"manual"` または `"auto"` のいずれかでなければならない。それ以外の値の場合：「mode には \"manual\" または \"auto\" を指定してください（指定値: {mode}）。」と表示して**中断**する。
 - `mode` が `"auto"` の場合、`year`・`month` は無視してよい（存在しなくてもエラーにしない）。
 - `mode` が `"manual"`、または `mode` が省略されている場合（従来どおりの挙動）：
@@ -92,6 +103,7 @@ Step 1 で取得した year・month から対象期間を1件算出する。
 
 このSkillは以下3カテゴリの情報を収集する。Step 3・4 の検索は、原則としてカテゴリごとに個別のクエリを実行する（1つのクエリで済ませて他カテゴリを見落とさない）。Step 5（その他業界メディア）は情報源数が多いため、カテゴリを個別クエリにはせず1ソース1クエリに統合する（詳細はStep 5参照）。
 
+
 | カテゴリ | 該当する発表の例 | 収集基準 |
 |---|---|---|
 | 新製品 | 新製品・新技術の発表 | **スペック情報の有無**で判定する。半導体製品は価格が公表されないことが一般的なため、**価格情報の有無は判定基準にしない**（価格は取得できれば記載するのみで、無ければStep 6の通り「情報なし」とする）。 |
@@ -112,16 +124,19 @@ Step 1 で取得した year・month から対象期間を1件算出する。
    - 新製品: 製品名 / スペック概要 / 価格 / リリース（日程・予定） / 対象マーケット / 情報源URL
    - 工場動向: 拠点名・場所 / 概要（投資額・稼働時期・生産品目・生産能力など） / 対象マーケット（想定される用途・需要領域） / 情報源URL
    - 提携・協業: 提携先企業名 / 概要（提携内容・目的・対象領域） / 対象マーケット（想定される用途・需要領域） / 情報源URL
+
 4. アクセスに失敗した場合は `output/summaries/error.log` に追記してスキップする。
 
 ### Step 4: EE Times Japanからの情報収集
 
 同じ対象期間について、`WebSearch` と `WebFetch` を使って以下の手順で情報を収集する。クエリ中の `{jp_name}` は会社別対応表の「日本語検索名」を用いる。
 
+
 1. `WebSearch` で、3カテゴリそれぞれについて以下のクエリを実行する:
    - **新製品**: `site:eetimes.itmedia.co.jp {company} {year}年{month}月` / `site:eetimes.itmedia.co.jp {jp_name} {year}-{month:02d}`
    - **工場動向**: `site:eetimes.itmedia.co.jp {jp_name} 工場 {year}年{month}月`
    - **提携・協業**: `site:eetimes.itmedia.co.jp {jp_name} 提携 OR 協業 OR 買収 {year}年{month}月`
+
 2. 検索結果から、**記事の公開日**が対象期間内の記事URLを特定する。
 3. 各URLに対して `WebFetch` でページ内容を取得し、Step 3 で取得済みの情報を補完する。新たなエントリ（新製品・工場動向・提携のいずれか）が見つかった場合は追加する。
 4. アクセスに失敗した場合は `output/summaries/error.log` に追記してスキップする。
@@ -181,10 +196,10 @@ output/summaries/{YYYY}-{MM}_{slug}.txt
 # {company} 動向サマリー（新製品・工場動向・提携協業）
 # 対象期間: {月初} 〜 {月末}
 # 生成日時: {今日の日付}
+
 # 情報源: {company}公式HP ({official_url}) / EE Times Japan (https://eetimes.itmedia.co.jp/) / セミコンポータル (https://www.semiconportal.com/) / TECH+ (https://news.mynavi.jp/techplus/category/semiconductor/) / 電子デバイス産業新聞 (https://www.sangyo-times.jp/scn/) / TrendForce (https://www.trendforce.com/) / SemiAnalysis (https://www.semianalysis.com/)
 # エントリ数: {件数}（内訳: 新製品 {新製品件数} / 工場動向 {工場動向件数} / 提携協業 {提携協業件数}）
-==============================
-```
+
 
 書き込みに失敗した場合は「ファイルの保存に失敗しました: {ファイルパス}」と表示して終了する。
 
