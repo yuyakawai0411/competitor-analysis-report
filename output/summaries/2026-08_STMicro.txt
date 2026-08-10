@@ -1,0 +1,17 @@
+# STMicroelectronics 動向サマリー（新製品・工場動向・提携協業）
+# 対象期間: 2026-08-01 〜 2026-08-31
+# 生成日時: 2026-08-10
+# 情報源: STMicroelectronics公式HP (https://www.st.com/ja/) / EE Times Japan (https://eetimes.itmedia.co.jp/) / セミコンポータル (https://www.semiconportal.com/) / TECH+ (https://news.mynavi.jp/techplus/category/semiconductor/) / 電子デバイス産業新聞 (https://www.sangyo-times.jp/scn/) / TrendForce (https://www.trendforce.com/) / SemiAnalysis (https://www.semianalysis.com/)
+# エントリ数: 0（内訳: 新製品 0 / 工場動向 0 / 提携協業 0）
+==============================
+対象期間（2026-08-01 〜 2026-08-31）内に STMicroelectronics の新製品・工場動向・提携協業の情報は見つかりませんでした。
+
+（注記: 本サマリーの生成日時点で対象期間はまだ8月10日までしか経過していないため、月内に追加の発表がある可能性があります。新製品はスペック情報の有無、工場動向は拠点名/投資額/稼働時期のいずれかを伴うこと、提携協業は相手先企業名と対象領域が明記されていることを収集基準としており、確認時点ではこれらを満たす発表が見つかりませんでした。）
+
+（参考：期間内に確認できたSTMicroelectronics関連の発表・記事、いずれも収集基準を満たさず対象外）
+- 自己株式取得プログラムの状況発表（2026-08-04）：財務発表であり対象外。
+- STGAP3S3S/STGAP3S3IFゲートドライバ（3Aシリーズ拡充）：ST公式の発表日は2026年7月29日と判断されるため、7月分（2026-07_STMicro.txt）に計上し8月分では対象外（一部媒体の紹介記事は8月上旬に掲載されたが、発表日自体は7月）。
+
+（参考：対象期間外だったため除外した発表）
+- なし
+==============================
