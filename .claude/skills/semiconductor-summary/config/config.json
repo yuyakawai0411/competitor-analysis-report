@@ -1,5 +1,5 @@
 {
-  "company": "Texas Instruments",
+  "company": ["Infineon", "Texas Instruments", "STMicroelectronics"],
   "mode": "auto",
   "year": 2026,
   "month": 6

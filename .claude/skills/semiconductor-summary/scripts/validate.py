@@ -9,16 +9,16 @@ Usage:
 import sys
 import re
 
-REQUIRED_FIELDS = ["製品名", "スペック概要", "対象マーケット", "競合との差分", "情報源URL", "取得日"]
+REQUIRED_FIELDS = ["種別", "名称", "概要", "対象マーケット", "競合との差分", "情報源URL", "取得日"]
 URL_PATTERN = re.compile(r"https?://\S+")
 DATE_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}")
-NO_PRODUCT_MARKER = "新製品情報は見つかりませんでした"
+NO_PRODUCT_MARKER = "の情報は見つかりませんでした"
 
 
 def parse_entries(content: str) -> list[str]:
     """'==============================' 区切りでエントリを分割する。"""
     blocks = content.split("=" * 30)
-    return [b.strip() for b in blocks if b.strip() and "製品名:" in b]
+    return [b.strip() for b in blocks if b.strip() and "種別:" in b]
 
 
 def check_required_fields(entry: str) -> list[str]:
